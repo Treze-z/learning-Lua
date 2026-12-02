@@ -1,0 +1,15 @@
+local io = require("io")
+
+function main()
+    print("Welcome to LuaCalc!")
+    print("Please enter your first value:")
+    valor1 = io.read()
+    print("Please enter your math operation (+, -, *, /):")
+    operacao = io.read()
+    print("Please enter your second value:")
+    valor2 = io.read()
+
+    print()ss
+end
+
+main()
