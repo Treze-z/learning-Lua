@@ -9,7 +9,24 @@ function main()
     print("Please enter your second value:")
     valor2 = io.read()
 
-    print()ss
+    print("Calculating...")
+    resultado = calcular(tonumber(valor1), operacao, tonumber(valor2))
+    print("The result is: " .. resultado)
+end
+
+function calcular(valor1, operacao, valor2)
+    if operacao == "+" then
+        return valor1 + valor2
+    elseif operacao == "-" then
+        return valor1 - valor2
+    elseif operacao == "*" then
+        return valor1 * valor2
+    elseif operacao == "/" then
+        return valor1 / valor2
+    else
+        print("Invalid operation")
+        return nil
+    end
 end
 
 main()
