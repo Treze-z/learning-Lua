@@ -46,6 +46,14 @@ function love.update(dt)
     elseif love.keyboard.isDown("down") then
         players.player2.y = players.player2.y + players.player2.speed * dt
     end
+
+    love.graphics.getHeight() -- pega a altura da tela
+    
+    players.player1.y = math.max(players.player1.y, 0) -- limita a posição da barra do player 1 para não sair da tela
+    players.player1.y = math.min(players.player1.y, love.graphics.getHeight() - players.player1.height) -- limita a posição da barra do player 1 para não sair da tela
+
+    players.player2.y = math.max(players.player2.y, 0)
+    players.player2.y = math.min(players.player2.y, love.graphics.getHeight() - players.player2.height)
 end
 
 
