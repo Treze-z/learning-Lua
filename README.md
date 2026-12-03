@@ -14,5 +14,8 @@ It's still a simple project, but I might come back to it later and add some new 
 
 # Lua Pong
 Moving on to a new project, I'm currently developing a Pong game using Lua and the LÖVE framework. Only the initial prototype is available for now, but a complete playable version will soon be here.
-Here's what the game looks like so far:
+Here's what the game looks like:
 <img width="791" height="624" alt="image" src="https://github.com/user-attachments/assets/36cbc265-5129-4df2-b4e6-a09c59eafc00" />
+
+Added boundaries to the paddles to prevent them from moving beyond the top and bottom edges of the screen:
+<img width="800" height="600" alt="Pong boundaries" src="https://github.com/user-attachments/assets/4b5fdd5c-e595-48a3-8564-2bbb2d40d3e0" />
