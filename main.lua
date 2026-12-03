@@ -1,0 +1,60 @@
+-- como começar o jogo
+-- tamanho das barras
+-- tamanho da bola
+-- velocidade da bola
+-- velocidade das barras
+-- pontuação
+-- velocidade gradativa da bola
+-- colisão da bola com as barras
+-- colisão da bola com as paredes
+-- reiniciar o jogo caso a bola saia da tela
+-- como começo o código 
+
+
+-- primeiro erro é pensar que usaria o io, no caso como vou usar LOVE2D os comandos são outros, 
+-- imagino que o primeiro é o love.load()
+
+-- love.load()
+-- love.update(dt)
+-- love.draw()
+
+function love.load() -- inicializa o jogo
+
+    players = 
+    {   
+        player1 = {x = 30, y = 150, width = 15, height = 130, speed = 250},
+        player2 = {x = 750, y = 150, width = 15, height = 130, speed = 250}
+    }
+end
+
+function love.draw()
+        love.graphics.rectangle("fill", players.player1.x, players.player1.y, players.player1.width, players.player1.height) -- desenha um retângulo
+        love.graphics.rectangle("fill", players.player2.x, players.player2.y, players.player2.width, players.player2.height) -- desenha um retângulo
+end
+
+function love.update(dt)
+    if love.keyboard.isDown("w") then
+        players.player1.y = players.player1.y - players.player1.speed * dt
+    elseif love.keyboard.isDown("s") then
+        players.player1.y = players.player1.y + players.player1.speed * dt
+    end
+    -- nesse código aqui, caso os dois botões forem pressionado, o que acontece? testar em seguida
+    -- testado, o que acontece é que ao pressionar os dois ao mesmo tempo ele sempre responde ao primeiro if, no caso sempre sobe, problema para ser resolvido depois
+
+    if love.keyboard.isDown("up") then
+        players.player2.y = players.player2.y - players.player2.speed * dt
+    elseif love.keyboard.isDown("down") then
+        players.player2.y = players.player2.y + players.player2.speed * dt
+    end
+
+    love.graphics.getHeight() -- pega a altura da tela
+    
+    players.player1.y = math.max(players.player1.y, 0) -- limita a posição da barra do player 1 para não sair da tela
+    players.player1.y = math.min(players.player1.y, love.graphics.getHeight() - players.player1.height) -- limita a posição da barra do player 1 para não sair da tela
+
+    players.player2.y = math.max(players.player2.y, 0)
+    players.player2.y = math.min(players.player2.y, love.graphics.getHeight() - players.player2.height)
+end
+
+
+
