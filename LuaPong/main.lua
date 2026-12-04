@@ -28,7 +28,7 @@ function love.load() -- inicializa o jogo
 
     ball =
     {
-        x = 400, y = 300, width = 15, height = 15, speedx = 200, speedy = 200
+        x = 400, y = 300, width = 15, height = 15, speedx = -200, speedy = 100
     }
 
 end
@@ -77,7 +77,9 @@ function love.update(dt)
     players.player2.y = math.min(players.player2.y, love.graphics.getHeight() - players.player2.height)
 
     -- movimentação da bola
-    -- atualmente ela está caindo para a direita e para baixo
+    -- atualmente ela está caindo para a direita e para baixo 
+    -- negativei a speed x dela e agora está indo para a esquerda
+    -- diminui a speed y dela e agora está indo mais para cima
 
     ball.x = ball.x + ball.speedx * dt
     ball.y = ball.y + ball.speedy * dt
@@ -90,7 +92,12 @@ function love.update(dt)
         ball.speedy = -ball.speedy
     end
 
+    -- colisão da bola com as barras
+
+    if ball.x - ball.width/2 <= players.player1.x + players.player1.width and ball.x + ball.width/2 >= players.player1.x -- condição horizontal da barra do player 1
+    and ball.y + ball.height/2 >= players.player1.y and ball.y - ball.height/2 <= players.player1.y + players.player1.height then -- condição vertical da barra do player 1
+    ball.speedx = -ball.speedx -- inverte a direção da bola
+    end
+
 end
-
-
 
