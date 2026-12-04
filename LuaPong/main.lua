@@ -30,9 +30,18 @@ function love.load() -- inicializa o jogo
     {
         x = 400, y = 300, width = 15, height = 15, speedx = 200, speedy = 200
     }
+
 end
 
-function love.draw()
+function love.keypressed(r) -- detecta quando uma tecla é pressionada
+
+    if r == "r" then
+        love.event.quit("restart") -- reinicia o jogo pressionando a tecla R
+    end
+end
+
+function love.draw() -- desenha os elementos na tela
+
         love.graphics.rectangle("fill", players.player1.x, players.player1.y, players.player1.width, players.player1.height) -- desenha um retângulo
         love.graphics.rectangle("fill", players.player2.x, players.player2.y, players.player2.width, players.player2.height) -- desenha um retângulo
         love.graphics.circle("fill", ball.x, ball.y, ball.width/2) -- desenha a bola
@@ -40,6 +49,9 @@ function love.draw()
 end
 
 function love.update(dt)
+
+    -- controle dos jogadores
+
     if love.keyboard.isDown("w") then
         players.player1.y = players.player1.y - players.player1.speed * dt
     elseif love.keyboard.isDown("s") then
@@ -54,6 +66,8 @@ function love.update(dt)
         players.player2.y = players.player2.y + players.player2.speed * dt
     end
 
+    -- limitação das barras para não sairem da tela
+
     love.graphics.getHeight() -- pega a altura da tela
     
     players.player1.y = math.max(players.player1.y, 0) -- limita a posição da barra do player 1 para não sair da tela
@@ -62,10 +76,19 @@ function love.update(dt)
     players.player2.y = math.max(players.player2.y, 0)
     players.player2.y = math.min(players.player2.y, love.graphics.getHeight() - players.player2.height)
 
+    -- movimentação da bola
+    -- atualmente ela está caindo para a direita e para baixo
+
     ball.x = ball.x + ball.speedx * dt
     ball.y = ball.y + ball.speedy * dt
-    
 
+    -- colisão da bola com as paredes
+
+    if ball.y >= 592.5 then
+        ball.speedy = -ball.speedy
+    elseif ball.y <= 7.5 then
+        ball.speedy = -ball.speedy
+    end
 
 end
 
