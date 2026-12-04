@@ -25,11 +25,18 @@ function love.load() -- inicializa o jogo
         player1 = {x = 30, y = 150, width = 15, height = 130, speed = 250},
         player2 = {x = 750, y = 150, width = 15, height = 130, speed = 250}
     }
+
+    ball =
+    {
+        x = 400, y = 300, width = 15, height = 15, speedx = 200, speedy = 200
+    }
 end
 
 function love.draw()
         love.graphics.rectangle("fill", players.player1.x, players.player1.y, players.player1.width, players.player1.height) -- desenha um retângulo
         love.graphics.rectangle("fill", players.player2.x, players.player2.y, players.player2.width, players.player2.height) -- desenha um retângulo
+        love.graphics.circle("fill", ball.x, ball.y, ball.width/2) -- desenha a bola
+
 end
 
 function love.update(dt)
@@ -54,6 +61,12 @@ function love.update(dt)
 
     players.player2.y = math.max(players.player2.y, 0)
     players.player2.y = math.min(players.player2.y, love.graphics.getHeight() - players.player2.height)
+
+    ball.x = ball.x + ball.speedx * dt
+    ball.y = ball.y + ball.speedy * dt
+    
+
+
 end
 
 
