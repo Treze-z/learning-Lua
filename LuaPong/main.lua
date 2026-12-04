@@ -99,5 +99,9 @@ function love.update(dt)
     ball.speedx = -ball.speedx -- inverte a direção da bola
     end
 
+    if ball.x - ball.width/2 <= players.player2.x + players.player2.width and ball.x + ball.width/2 >= players.player2.x -- condição horizontal da barra do player 2
+    and ball.y + ball.height/2 >= players.player2.y and ball.y - ball.height/2 <= players.player2.y + players.player2.height then -- condição vertical da barra do player 2
+    ball.speedx = -ball.speedx
+    end
 end
 
