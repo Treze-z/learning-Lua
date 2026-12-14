@@ -24,3 +24,5 @@ After spending a few hours trying to understand how object collisions work, the 
 The foundation is ready for further improvements, and I'm looking forward to putting more effort into making it better. Here's what I've got so far:
 <img width="1280" height="720" alt="pong prototype" src="https://github.com/user-attachments/assets/cb890a69-45cf-41b0-b8e6-9440aada8104" />
 
+Coming back to this project after spending a few hours learning C#, I'm reminded of how simple and efficient Lua can be compared to other languages. For now, this is what built so far:
+![alt text](<Gameplay/pong prototype-1.gif>)
