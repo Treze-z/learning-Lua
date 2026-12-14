@@ -22,6 +22,7 @@ function love.load() -- inicializa o jogo
         x = 400, y = 300, width = 15, height = 15, speedx = -200, speedy = 100
     } 
     scorefont = love.graphics.newFont(32)
+    love.graphics.setBackgroundColor(0.0588, 0.3255, 0.7294, 1)
 end
 
 function love.keypressed(r) -- detecta quando uma tecla é pressionada, no caso, R
@@ -41,8 +42,11 @@ end
 
 function love.draw() -- desenha os elementos na tela
 
-        love.graphics.rectangle("fill", players.player1.x, players.player1.y, players.player1.width, players.player1.height) -- desenha um retângulo
-        love.graphics.rectangle("fill", players.player2.x, players.player2.y, players.player2.width, players.player2.height) -- desenha um retângulo
+        love.graphics.setColor(1, 0.8196, 0.4) -- cor do player 1
+        love.graphics.rectangle("fill", players.player1.x, players.player1.y, players.player1.width, players.player1.height) -- desenha um retângulo do player 1
+        love.graphics.setColor(0.9569, 0.6353, 0.3804) -- cor do player 2
+        love.graphics.rectangle("fill", players.player2.x, players.player2.y, players.player2.width, players.player2.height) -- desenha um retângulo do player 2
+        love.graphics.setColor(1, 1, 1) -- cor da bola
         love.graphics.circle("fill", ball.x, ball.y, ball.width/2) -- desenha a bola
         love.graphics.setFont(scorefont)
         love.graphics.print(tostring(points_player1), 300, 20)
@@ -52,6 +56,7 @@ function love.draw() -- desenha os elementos na tela
         elseif winner == "player2" then
             love.graphics.print("Player 2 venceu!", 400, 300)
         end
+        
         -- & "C:\Program Files\LOVE\love.exe" --console "C:\Users\Administrador\Desktop\Lua\LuaPong"
 
 end
