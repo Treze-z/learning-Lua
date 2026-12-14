@@ -8,40 +8,39 @@ local points_player2 = 0
 local scorefont
 local winner
 local speedmultiplier = 1.05
+local server = "player1"
 
 function love.load() -- inicializa o jogo
-
     players = 
     {   
-        player1 = {x = 30, y = 150, width = 15, height = 130, speed = 250},
-        player2 = {x = 750, y = 150, width = 15, height = 130, speed = 250}
+        player1 = {x = 30, y = 150, width = 15, height = 130, speed = 350},
+        player2 = {x = 750, y = 150, width = 15, height = 130, speed = 350}
     }
 
     ball =
     {
-        x = 400, y = 300, width = 15, height = 15, speedx = -200, speedy = 100
+        x = 400, y = 300, width = 15, height = 15, speedx = 200, speedy = 100
     } 
     scorefont = love.graphics.newFont(32)
     love.graphics.setBackgroundColor(0.0588, 0.3255, 0.7294, 1)
 end
 
 function love.keypressed(r) -- detecta quando uma tecla é pressionada, no caso, R
-
     if r == "r" then
         points_player1 = 0
         points_player2 = 0
         winner = nil
         ball.x = 400
         ball.y = 300
-        ball.speedx = -200
+        ball.speedx = 200
         ball.speedy = 100
         players.player1.y = 150
         players.player2.y = 150
+        server = "player1"
     end
 end
 
 function love.draw() -- desenha os elementos na tela
-
         love.graphics.setColor(1, 0.8196, 0.4) -- cor do player 1
         love.graphics.rectangle("fill", players.player1.x, players.player1.y, players.player1.width, players.player1.height) -- desenha um retângulo do player 1
         love.graphics.setColor(0.9569, 0.6353, 0.3804) -- cor do player 2
@@ -56,13 +55,9 @@ function love.draw() -- desenha os elementos na tela
         elseif winner == "player2" then
             love.graphics.print("Player 2 venceu!", 400, 300)
         end
-        
-        -- & "C:\Program Files\LOVE\love.exe" --console "C:\Users\Administrador\Desktop\Lua\LuaPong"
-
 end
 
 function love.update(dt)
-
     -- condição de verificação do ganhador
 
     if winner ~= nil then
@@ -136,7 +131,20 @@ function love.update(dt)
     if ball.x + ball.width/2 <= 0 -- bola ultrapassa o lado esquerdo
         then
         points_player2 = points_player2 + 1
-
+            if (points_player1 + points_player2) % 2 == 0 or points_player1 + points_player2 >= 20 then -- sistema de saque do tênis de mesa / dois pra cada começando com o player 1 e ao chegar no 10 a 10 é um pra cada
+                if server == "player1" then
+                    server = "player2"
+                else
+                     server = "player1"
+                end
+            end
+        if (server == "player1") then -- alternânica de saque
+            ball.speedx = 200
+            ball.speedy = -10
+        else 
+            ball.speedx = -200
+            ball.speedy = 20
+        end
         if points_player2 >= 11 and points_player2 >= points_player1 + 2
         then
             winner = "player2"
@@ -149,6 +157,20 @@ function love.update(dt)
     if ball.x - ball.width/2 >= 800 -- bola ultrapassa o lado direito
         then
         points_player1 = points_player1 + 1
+            if (points_player1 + points_player2) % 2 == 0 or points_player1 + points_player2 >= 20 then
+                if server == "player1" then
+                    server = "player2"
+                else
+                     server = "player1"
+                end
+            end
+        if (server == "player1") then
+            ball.speedx = 200
+            ball.speedy = -10
+        else 
+            ball.speedx = -200
+            ball.speedy = 20
+        end
         if points_player1 >= 11 and points_player1 >= points_player2 + 2
         then
             winner = "player1"
