@@ -1,18 +1,3 @@
--- como começar o jogo
--- tamanho das barras
--- tamanho da bola
--- velocidade da bola
--- velocidade das barras
--- pontuação
--- velocidade gradativa da bola
--- colisão da bola com as barras
--- colisão da bola com as paredes
--- reiniciar o jogo caso a bola saia da tela
--- como começo o código 
-
-
--- primeiro erro é pensar que usaria o io, no caso como vou usar LOVE2D os comandos são outros, 
--- imagino que o primeiro é o love.load()
 
 -- love.load()
 -- love.update(dt)
@@ -22,6 +7,7 @@ local points_player1 = 0
 local points_player2 = 0
 local scorefont
 local winner
+local speedmultiplier = 1.05
 
 function love.load() -- inicializa o jogo
 
@@ -123,15 +109,21 @@ function love.update(dt)
     -- colisão da bola com as barras
 
     if ball.x - ball.width/2 <= players.player1.x + players.player1.width and ball.x + ball.width/2 >= players.player1.x -- condição horizontal da barra do player 1
-    and ball.y + ball.height/2 >= players.player1.y and ball.y - ball.height/2 <= players.player1.y + players.player1.height 
-        then -- condição vertical da barra do player 1
+    and ball.y + ball.height/2 >= players.player1.y and ball.y - ball.height/2 <= players.player1.y + players.player1.height -- condição vertical da barra do player 1
+    and ball.speedx < 0
+        then 
         ball.speedx = -ball.speedx -- inverte a direção da bola
+        ball.speedx = ball.speedx * speedmultiplier -- aumenta a velocidade em 5% por colisão
+        ball.speedy = ball.speedy * speedmultiplier
     end
 
     if ball.x - ball.width/2 <= players.player2.x + players.player2.width and ball.x + ball.width/2 >= players.player2.x -- condição horizontal da barra do player 2
-    and ball.y + ball.height/2 >= players.player2.y and ball.y - ball.height/2 <= players.player2.y + players.player2.height
-        then -- condição vertical da barra do player 2
+    and ball.y + ball.height/2 >= players.player2.y and ball.y - ball.height/2 <= players.player2.y + players.player2.height -- condição vertical da barra do player 2
+    and ball.speedx > 0
+        then 
         ball.speedx = -ball.speedx
+        ball.speedx = ball.speedx * speedmultiplier
+        ball.speedy = ball.speedy * speedmultiplier
     end
 
     -- sistema de pontuação e win con do tênis de mesa
