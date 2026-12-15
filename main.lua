@@ -9,6 +9,9 @@ local scorefont
 local winner
 local speedmultiplier = 1.05
 local server = "player1"
+local gameState = "menu"
+
+-- & "C:\Program Files\LOVE\love.exe" --console "C:\Users\Administrador\Desktop\Lua\LuaPong"
 
 function love.load() -- inicializa o jogo
     players = 
@@ -37,10 +40,12 @@ function love.keypressed(r) -- detecta quando uma tecla é pressionada, no caso,
         players.player1.y = 150
         players.player2.y = 150
         server = "player1"
+        gameState = "playing"
     end
 end
 
 function love.draw() -- desenha os elementos na tela
+    if gameState == "playing" then
         love.graphics.setColor(1, 0.8196, 0.4) -- cor do player 1
         love.graphics.rectangle("fill", players.player1.x, players.player1.y, players.player1.width, players.player1.height) -- desenha um retângulo do player 1
         love.graphics.setColor(0.9569, 0.6353, 0.3804) -- cor do player 2
@@ -55,12 +60,22 @@ function love.draw() -- desenha os elementos na tela
         elseif winner == "player2" then
             love.graphics.print("Player 2 venceu!", 400, 300)
         end
+    elseif gameState == "menu" then
+        love.graphics.setFont(scorefont)
+        local titleWidth = scorefont:getWidth("Lua Pong")
+        local pongTitle = (800 - titleWidth) / 2 -- obtem a largura do texto para centralizar, o love.graphics.print tem o X como início da escrita
+        love.graphics.print("Lua Pong", pongTitle, 180)
+        local startWidth = scorefont:getWidth("Press R to start the game!")
+        local startGame = (800 - startWidth) / 2
+        love.graphics.print("Press R to start the game!", startGame, 230)
+    end
+
 end
 
 function love.update(dt)
     -- condição de verificação do ganhador
 
-    if winner ~= nil then
+    if winner ~= nil or gameState ~= "playing" then
         return -- encerra o update de love.update
     end
 
