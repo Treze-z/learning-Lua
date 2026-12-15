@@ -2,7 +2,7 @@
 -- love.load()
 -- love.update(dt)
 -- love.draw()
-
+local utf8 = require("utf8")
 local points_player1 = 0
 local points_player2 = 0
 local scorefont
@@ -10,8 +10,9 @@ local winner
 local speedmultiplier = 1.05
 local server = "player1"
 local gameState = "menu"
-
--- & "C:\Program Files\LOVE\love.exe" --console "C:\Users\Administrador\Desktop\Lua\LuaPong"
+local player1Name = ""
+local player2Name = ""
+local selectedPlayer = "player1"
 
 function love.load() -- inicializa o jogo
     players = 
@@ -31,8 +32,8 @@ function love.load() -- inicializa o jogo
     love.window.setTitle("Lua Pong") -- título da janela do LOVE
 end
 
-function love.keypressed(r) -- detecta quando uma tecla é pressionada, no caso, R
-    if r == "r" then
+function love.keypressed(key) -- detecta quando uma tecla é pressionada, atualmente o esc para reiniciar e o Tab para alternar a seleção de player na hora de nomear
+    if key == "escape" then
         points_player1 = 0
         points_player2 = 0
         winner = nil
@@ -44,6 +45,31 @@ function love.keypressed(r) -- detecta quando uma tecla é pressionada, no caso,
         players.player2.y = 150
         server = "player1"
         gameState = "playing"
+    elseif key == "tab" and gameState == "menu" then
+        if selectedPlayer == "player1" then
+            selectedPlayer = "player2"
+        else 
+            selectedPlayer = "player1"
+        end
+    end
+    if key == "backspace" and gameState == "menu" then
+        if selectedPlayer == "player1" and player1Name ~= "" then
+            local lastCPlayer1 = utf8.offset(player1Name, -1) -- encontra a posição de último caractere para apagar o nome
+            local player1NewName = string.sub(player1Name, 1, lastCPlayer1 -1)
+            player1Name = player1NewName
+        elseif selectedPlayer == "player2" and player2Name ~= "" then
+            local lastCPlayer2 = utf8.offset(player2Name, -1)
+            local player2NewName = string.sub(player2Name, 1, lastCPlayer2 -1)
+            player2Name = player2NewName
+        end
+    end
+end
+
+function love.textinput(text) -- recebe os inputs dos usuários para nomes dos jogadores
+    if selectedPlayer == "player1" and gameState == "menu" then
+        player1Name = player1Name..text
+    elseif selectedPlayer == "player2" and gameState == "menu" then
+        player2Name = player2Name..text
     end
 end
 
@@ -55,23 +81,46 @@ function love.draw() -- desenha os elementos na tela
         love.graphics.rectangle("fill", players.player2.x, players.player2.y, players.player2.width, players.player2.height) -- desenha um retângulo do player 2
         love.graphics.setColor(1, 1, 1) -- cor da bola
         love.graphics.circle("fill", ball.x, ball.y, ball.width/2) -- desenha a bola
-        love.graphics.setFont(scorefont)
-        love.graphics.print(tostring(points_player1), 300, 20)
-        love.graphics.print(tostring(points_player2), 480, 20)
-        if winner == "player1" then
+        love.graphics.setFont(scorefont) 
+        local pointsP1Width = scorefont:getWidth(tostring(points_player1))
+        local pointsP2Width = scorefont:getWidth(tostring(points_player2))
+        local pointsP1Space = 300 - pointsP1Width / 2 -- adapta a pontuação a uma parte da tela, a divisão sempre acontece primeiro em Lua
+        local pointsP2Space = 480 - pointsP2Width / 2
+        local player1NameWidth = scorefont:getWidth(player1Name)
+        local player2NameWidth = scorefont:getWidth(player2Name)
+        local player1NPosition = 300 - player1NameWidth / 2
+        local player2NPosition = 480 - player2NameWidth / 2
+        love.graphics.print(player1Name, player1NPosition, 20) -- posição dos nomes
+        love.graphics.print(player2Name, player2NPosition, 20)
+        love.graphics.print(tostring(points_player1), pointsP1Space, 55) -- posição do placar
+        love.graphics.print(tostring(points_player2), pointsP2Space, 55)
+        if winner == "player1" then -- condição de mensagem de vitória
             love.graphics.print("Player 1 venceu!", 400, 300)
         elseif winner == "player2" then
             love.graphics.print("Player 2 venceu!", 400, 300)
         end
     elseif gameState == "menu" then
+        love.graphics.setFont(scorefont)
+        local player1Width = scorefont:getWidth("Player 1 Name: "..player1Name)
+        local player1Space = (800 - player1Width) / 2
+        love.graphics.print("Player 1 Name: "..player1Name, player1Space, 340)
+        local player2Width = scorefont:getWidth("Player 2 Name: "..player2Name)
+        local player2Space = (800 - player2Width) / 2
+        love.graphics.print("Player 2 Name: "..player2Name, player2Space, 380)
+        local playerIndicatorWidth = scorefont:getWidth(">")
+        if selectedPlayer == "player1" then
+            love.graphics.print(">", player1Space - playerIndicatorWidth, 340)
+        else
+            love.graphics.print(">", player2Space - playerIndicatorWidth, 380)
+        end
         love.graphics.setFont(titleFont)
         local titleWidth = titleFont:getWidth("Lua Pong")
         local pongTitle = (800 - titleWidth) / 2 -- obtem a largura do texto para centralizar, o love.graphics.print tem o X como início da escrita
         love.graphics.print("Lua Pong", pongTitle, 240)
         love.graphics.setFont(gameStartFont)
-        local startWidth = gameStartFont:getWidth("Press R to start the game!")
+        local startWidth = gameStartFont:getWidth("Press ESC to start the game!")
         local startGame = (800 - startWidth) / 2
-        love.graphics.print("Press R to start the game!", startGame, 300)
+        love.graphics.print("Press ESC to start the game!", startGame, 300)
     end
 
 end
