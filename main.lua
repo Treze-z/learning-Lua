@@ -24,8 +24,11 @@ function love.load() -- inicializa o jogo
     {
         x = 400, y = 300, width = 15, height = 15, speedx = 200, speedy = 100
     } 
+    titleFont = love.graphics.newFont(48) -- fontes do título e instrução de começar com a cor do background
+    gameStartFont = love.graphics.newFont(20)
     scorefont = love.graphics.newFont(32)
-    love.graphics.setBackgroundColor(0.0588, 0.3255, 0.7294, 1)
+    love.graphics.setBackgroundColor(0, 0, 0.502, 1)
+    love.window.setTitle("Lua Pong") -- título da janela do LOVE
 end
 
 function love.keypressed(r) -- detecta quando uma tecla é pressionada, no caso, R
@@ -61,13 +64,14 @@ function love.draw() -- desenha os elementos na tela
             love.graphics.print("Player 2 venceu!", 400, 300)
         end
     elseif gameState == "menu" then
-        love.graphics.setFont(scorefont)
-        local titleWidth = scorefont:getWidth("Lua Pong")
+        love.graphics.setFont(titleFont)
+        local titleWidth = titleFont:getWidth("Lua Pong")
         local pongTitle = (800 - titleWidth) / 2 -- obtem a largura do texto para centralizar, o love.graphics.print tem o X como início da escrita
-        love.graphics.print("Lua Pong", pongTitle, 180)
-        local startWidth = scorefont:getWidth("Press R to start the game!")
+        love.graphics.print("Lua Pong", pongTitle, 240)
+        love.graphics.setFont(gameStartFont)
+        local startWidth = gameStartFont:getWidth("Press R to start the game!")
         local startGame = (800 - startWidth) / 2
-        love.graphics.print("Press R to start the game!", startGame, 230)
+        love.graphics.print("Press R to start the game!", startGame, 300)
     end
 
 end
