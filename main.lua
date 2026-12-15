@@ -63,6 +63,11 @@ function love.keypressed(key) -- detecta quando uma tecla é pressionada, atualm
             player2Name = player2NewName
         end
     end
+    if key == "p" and gameState == "playing" then
+        gameState = "paused"
+    elseif key == "p" and gameState == "paused" then
+        gameState = "playing"
+    end
 end
 
 function love.textinput(text) -- recebe os inputs dos usuários para nomes dos jogadores
@@ -74,7 +79,7 @@ function love.textinput(text) -- recebe os inputs dos usuários para nomes dos j
 end
 
 function love.draw() -- desenha os elementos na tela
-    if gameState == "playing" then
+    if gameState == "playing" or gameState == "paused" then
         love.graphics.setColor(1, 0.8196, 0.4) -- cor do player 1
         love.graphics.rectangle("fill", players.player1.x, players.player1.y, players.player1.width, players.player1.height) -- desenha um retângulo do player 1
         love.graphics.setColor(0.9569, 0.6353, 0.3804) -- cor do player 2
@@ -122,7 +127,16 @@ function love.draw() -- desenha os elementos na tela
         local startGame = (800 - startWidth) / 2
         love.graphics.print("Press ESC to start the game!", startGame, 300)
     end
-
+    if gameState == "paused" then
+        love.graphics.setFont(titleFont)
+        local pauseWidth = titleFont:getWidth("PAUSED")
+        local pausePosition = (800 - pauseWidth) / 2
+        love.graphics.print("PAUSED", pausePosition, 240)
+        love.graphics.setFont(gameStartFont)
+        local pressPWidth = gameStartFont:getWidth("Press P to resume.")
+        local pressPResume = (800 - pressPWidth) / 2
+        love.graphics.print("Press P to resume.", pressPResume, 300)
+    end
 end
 
 function love.update(dt)
